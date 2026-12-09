@@ -17,7 +17,8 @@ O token fica no segredo IG_TOKEN do repositório e nunca é impresso.
 import json, os, sys, time, shutil, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timezone
 
-API = "https://graph.instagram.com"
+API = "https://graph.facebook.com/v23.0"
+IG_USER_ID = os.environ.get("IG_USER_ID", "").strip()
 TOKEN = os.environ.get("IG_TOKEN", "").strip()
 REPO = os.environ["GITHUB_REPOSITORY"]
 BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
@@ -127,9 +128,9 @@ def main_teste(code):
     video = achar_video(folder)
     if not video:
         sys.exit("pasta sem vídeo")
-    me = call("GET", "me", {"fields": "user_id,username"})
+    me = call("GET", IG_USER_ID, {"fields": "username"})
     print(f"Conta: @{me.get('username')}")
-    print(json.dumps(publish_reels(me["user_id"], code, folder, post, video, teste=True), ensure_ascii=False))
+    print(json.dumps(publish_reels(IG_USER_ID, code, folder, post, video, teste=True), ensure_ascii=False))
 
 
 def main():
@@ -155,8 +156,10 @@ def main():
         return
     if not TOKEN:
         sys.exit("Segredo IG_TOKEN não configurado no repositório.")
-    me = call("GET", "me", {"fields": "user_id,username"})
-    user_id = me["user_id"]
+    if not IG_USER_ID:
+        sys.exit("Variável/segredo IG_USER_ID não configurado.")
+    me = call("GET", IG_USER_ID, {"fields": "username"})
+    user_id = IG_USER_ID
     print(f"Conta: @{me.get('username')}")
     failed = False
     os.makedirs(PUBLICADOS, exist_ok=True)

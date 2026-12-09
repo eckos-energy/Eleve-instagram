@@ -25,6 +25,7 @@ jobs:
       - name: Publicar posts aprovados
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: python scripts/publicar.py
       - name: Registrar resultado
         if: always()
