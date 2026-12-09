@@ -1,0 +1,39 @@
+name: Publicar no Instagram (Eleve)
+
+on:
+  schedule:
+    - cron: "0 10 * * *"    # todos os dias às 7h em Brasília (10h UTC)
+    - cron: "30 10 * * *"   # reforço caso o GitHub atrase a primeira execução
+    - cron: "0 11 * * *"    # segundo reforço
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-instagram
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publicar posts aprovados
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python scripts/publicar.py
+      - name: Registrar resultado
+        if: always()
+        run: |
+          git config user.name "eleve-bot"
+          git config user.email "eleve-bot@users.noreply.github.com"
+          git add -A fila publicados
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualiza fila de publicação"
+            git pull --rebase
+            git push
+          fi
