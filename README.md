@@ -1,10 +1,10 @@
 # Eleve · publicação automática no Instagram
 
-Publica no Instagram (@e.levesi) os posts que foram **aprovados no Calendário Eleve**, todos os dias às **7h (Brasília)**.
+Publica no Instagram (@e.levesi) os posts que foram **aprovados no Calendário Eleve**, no **dia e horário definidos em cada post** no calendário (padrão 07:00, horário de Brasília).
 
 - `fila/<CÓDIGO>/`: posts aprovados esperando o horário (`post.json` + `01.jpg`, `02.jpg`… ou um vídeo `.mp4` para Reels).
 - `publicados/<CÓDIGO>/`: posts que já foram ao ar, com `resultado.json` (id e link).
-- O GitHub Actions roda às 7h00 (reforços 7h30 e 8h00) e publica tudo que está aprovado e com horário vencido.
+- O GitHub Actions confere a fila a cada 15 minutos e publica tudo que está aprovado e com data/hora vencida.
 - Se algo falhar, a pasta ganha `erro.json` e o GitHub avisa por e-mail. Para tentar de novo, apague o `erro.json`.
 
 ## Fluxo

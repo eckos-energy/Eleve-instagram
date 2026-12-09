@@ -2,9 +2,7 @@ name: Publicar no Instagram (Eleve)
 
 on:
   schedule:
-    - cron: "0 10 * * *"    # todos os dias às 7h em Brasília (10h UTC)
-    - cron: "30 10 * * *"   # reforço caso o GitHub atrase a primeira execução
-    - cron: "0 11 * * *"    # segundo reforço
+    - cron: "*/15 * * * *"   # a cada 15 min: publica o que já passou do dia e hora de cada post
   workflow_dispatch:
 
 permissions:
